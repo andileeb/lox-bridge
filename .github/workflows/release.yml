@@ -19,7 +19,7 @@ jobs:
           grep -qx "version: $v" truenas/loxbridge/app.yaml
           grep -qx "app_version: $v" truenas/loxbridge/app.yaml
           grep -q "tag: \"$v\"" truenas/loxbridge/ix_values.yaml
-      - uses: astral-sh/setup-uv@v10.3.3  # no moving major tag upstream
+      - uses: astral-sh/setup-uv@v10.4.0  # no moving major tag upstream
       - run: uv sync --locked -p 3.13
       - run: uv run ruff check loxbridge tests
       - run: uv run mypy loxbridge/settings loxbridge/backup loxbridge/miniserver loxbridge/bridge
